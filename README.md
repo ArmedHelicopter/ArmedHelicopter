@@ -24,11 +24,15 @@
 
 ### Open Source
 
-<p align="center">
-  <a href="https://usemagpie.ai/c/armedhelicopter">
-    <img src="https://usemagpie.ai/c/armedhelicopter/og.jpg?lang=en" alt="ArmedHelicopter · magpie Contributor No. 2123" width="460" />
-  </a>
-</p>
+<a href="https://usemagpie.ai/c/armedhelicopter">
+  <img src="./magpie-card.png" alt="ArmedHelicopter · magpie Contributor No. 2123" align="right" width="248" />
+</a>
+
+- **[`yetone/magpie`](https://github.com/yetone/magpie)** & **[`magpie-community/plugins`](https://github.com/magpie-community/plugins)** — Contributor **No. 2123** (*Magpie All-Rounder*), credited across **6 releases** since `qoder 0.2.64`.
+- Contributed to gateway failover & restricted-account handling, CLI SSE tooling, and the `agy-cli` / `qoder` provider plugins.
+- [View interactive 3D contributor card →](https://usemagpie.ai/c/armedhelicopter)
+
+<br clear="right"/>
 
 ---
 
