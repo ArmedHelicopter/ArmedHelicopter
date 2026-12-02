@@ -22,6 +22,16 @@
 
 ---
 
+### Open Source
+
+<p align="center">
+  <a href="https://usemagpie.ai/c/armedhelicopter">
+    <img src="https://usemagpie.ai/c/armedhelicopter/og.jpg?lang=en" alt="ArmedHelicopter · magpie Contributor No. 2123" width="460" />
+  </a>
+</p>
+
+---
+
 ### Connect
 
 - 3D 校园主页：**https://armedhelicopter.github.io/**
