@@ -1,42 +1,39 @@
 <p align="center">
   <a href="https://armedhelicopter.github.io/">
-    <img src="./portal-banner.webp" alt="推门入珈" width="100%" />
+    <picture>
+      <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="./assets/hero-night-still.webp">
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-night.webp">
+      <source media="(prefers-reduced-motion: reduce)" srcset="./assets/hero-day-still.webp">
+      <img src="./assets/hero-day.webp" alt="Ruining Yang。浅色主题是白天的珞珈山，深色主题是夜里的大教堂" width="100%">
+    </picture>
   </a>
 </p>
 
-<h3 align="center">Ruining Yang · <code>@ArmedHelicopter</code></h3>
 <p align="center">
-  武汉大学人工智能本科生 · <code>@projectluojia</code> · Deep Learning / AI4S / BCI<br/>
-  <a href="https://armedhelicopter.github.io/"><strong>推门入珈 →</strong></a>
+  <a href="https://armedhelicopter.github.io/">珞珈 · 昼</a>
+  &emsp;&emsp;
+  <a href="https://armedhelicopter.github.io/gothic-cathedral/">圣殿 · 夜</a>
 </p>
 
----
+<p align="center">
+  武汉大学人工智能本科生，关注深度学习、AI for Science 和脑机接口。<br>
+  <sub>AI undergraduate at Wuhan University. Deep learning, AI for science, brain–computer interfaces.</sub>
+</p>
 
-### Research & Systems Highlights
+<br>
 
-- **[`research-loop`](https://github.com/ArmedHelicopter/research-loop)** — Separation-of-powers protocol for research agents: disjoint proposal, locked execution, and binary audit with label isolation and pre-registered falsifiers.
-- **[`ai4s-gate`](https://github.com/ArmedHelicopter/ai4s-gate)** — Host-agnostic AI-for-Science middleware enforcing deterministic skill/tool preconditions across scientific pipelines (`fpocket` → `AutoDock Vina` / `DiffDock`).
-- **[`Hankel-Stereo-Purify`](https://github.com/ArmedHelicopter/Hankel-Stereo-Purify)** — Multi-Channel Singular Spectrum Analysis (MSSA) framework for restoring 1950s RCA Living Stereo recordings via zero-copy Block Hankel views and BPW high-band reversible whitening.
-- **[`claude-switcher`](https://github.com/ArmedHelicopter/claude-switcher)** — Fail-Closed account environment manager with 11-point fingerprint audit, custom STUN WebRTC leak probe, and Kill-Switch isolation.
-- **[`Self-study`](https://armedhelicopter.github.io/Self-study/)** — Interactive scrollytelling essay analyzing the 1881 Tangxu Railway ("马拉火车") and modern AI Agent architectural coupling.
+<p align="center">
+  <a href="https://github.com/ArmedHelicopter/research-loop"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/research-loop-night.svg"><img src="./assets/research-loop-day.svg" width="268" alt="research-loop：提假设、跑实验、做判决，交给三个互不越权的 agent"></picture></a>
+  <a href="https://github.com/ArmedHelicopter/Hankel-Stereo-Purify"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/hankel-night.svg"><img src="./assets/hankel-day.svg" width="268" alt="Hankel-Stereo-Purify：从 1950 年代的磁带底噪里，把小提琴的声音找回来"></picture></a>
+  <a href="https://github.com/ArmedHelicopter/ai4s-gate"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/ai4s-gate-night.svg"><img src="./assets/ai4s-gate-day.svg" width="268" alt="ai4s-gate：前置条件不齐，科学工具就不许运行"></picture></a>
+</p>
 
----
+<br>
 
-### Open Source
-
-<a href="https://usemagpie.ai/c/armedhelicopter">
-  <img src="./magpie-card.png" alt="ArmedHelicopter · magpie Contributor No. 2035" align="right" width="248" />
-</a>
-
-- **[`yetone/magpie`](https://github.com/yetone/magpie)** & **[`magpie-community/plugins`](https://github.com/magpie-community/plugins)** — Contributor **No. 2035** (*Magpie All-Rounder*), credited across **8 releases** since `qoder 0.2.64`.
-- Contributed to gateway failover & restricted-account handling, CLI SSE tooling, and the `agy-cli` / `qoder` provider plugins.
-- [View interactive 3D contributor card →](https://usemagpie.ai/c/armedhelicopter)
-
-<br clear="right"/>
-
----
-
-### Connect
-
-- 3D 校园主页：**https://armedhelicopter.github.io/**
-- 邮箱：`2025302193007@whu.edu.cn`
+<p align="center">
+  <sub>
+    开源：<a href="https://github.com/yetone/magpie">magpie</a> 与<a href="https://github.com/magpie-community/plugins">社区插件</a>，<a href="https://usemagpie.ai/c/armedhelicopter">贡献者 No. 2035</a>，8 个版本署名<br>
+    开源：<a href="https://github.com/YOURSJEYO/claude-switcher/pulls?q=is%3Apr+author%3AArmedHelicopter+is%3Amerged">claude-switcher</a>，Windows 端，已合并 6 个 PR<br>
+    2025302193007@whu.edu.cn
+  </sub>
+</p>
