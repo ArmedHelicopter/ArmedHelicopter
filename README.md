@@ -31,8 +31,14 @@
 <br>
 
 <p align="center">
+  <a href="https://usemagpie.ai/c/armedhelicopter"><img src="./assets/magpie-card.webp" width="440" alt="magpie 贡献者卡：ArmedHelicopter，Magpie All-Rounder，No. 2035"></a><br>
+  <sub><a href="https://github.com/yetone/magpie">magpie</a> 与<a href="https://github.com/magpie-community/plugins">社区插件</a>的贡献者，在 8 个版本里署名</sub>
+</p>
+
+<br>
+
+<p align="center">
   <sub>
-    开源：<a href="https://github.com/yetone/magpie">magpie</a> 与<a href="https://github.com/magpie-community/plugins">社区插件</a>，<a href="https://usemagpie.ai/c/armedhelicopter">贡献者 No. 2035</a>，8 个版本署名<br>
     开源：<a href="https://github.com/YOURSJEYO/claude-switcher/pulls?q=is%3Apr+author%3AArmedHelicopter+is%3Amerged">claude-switcher</a>，Windows 端，已合并 6 个 PR<br>
     2025302193007@whu.edu.cn
   </sub>
