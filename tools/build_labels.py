@@ -136,9 +136,9 @@ def gate():
 
 
 LABELS = {
-    'research-loop': (research_loop, 'research-loop', ('提假设、跑实验、做判决', '交给三个互不越权的 agent')),
-    'hankel': (hankel, 'Hankel-Stereo-Purify', ('从 1950 年代的磁带底噪里', '把小提琴的声音找回来')),
-    'ai4s-gate': (gate, 'ai4s-gate', ('前置条件不齐', '科学工具就不许运行')),
+    'research-loop': (research_loop, 'research-loop', ('一个问题，怎样问', '才能判断对错')),
+    'hankel': (hankel, 'Hankel-Stereo-Purify', ('一个人的感受', '怎样抵达另一个人')),
+    'ai4s-gate': (gate, 'ai4s-gate', ('一个结论，靠哪个', '没写出来的假设支撑')),
 }
 
 
