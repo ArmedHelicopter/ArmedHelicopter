@@ -78,32 +78,58 @@ def research_loop():
     return body, css
 
 
-def hankel():
-    """Noisy tape in, Hankel matrix (equal values along each anti-diagonal), clean stereo pair out."""
-    def tone(x):
-        return math.sin(x / 11.0) * 0.72 + math.sin(x / 5.5 + 0.6) * 0.28
-
+def violin():
+    """A constructivist violin: tape hiss arrives from the left, clean sound leaves to the right."""
     rng = random.Random(1955)
-    noisy = polyline([(x, 88 + 9 * tone(x) + rng.uniform(-9, 9))
-                      for x in [57 + 1.5 * i for i in range(104)]])
-    left, right = (polyline([(x, y + 8 * tone(x)) for x in range(40, 229, 2)]) for y in (225, 240))
-    rows, cols, s = 7, 12, 12
-    x0, y0 = (W - cols * s) / 2, 116
-    cells = []
-    for k in range(rows + cols - 1):
-        level = 0.10 + 0.55 * abs(tone(60 + k * 9))
-        d = ''.join(f'M{x0 + (k - r) * s + 1:g} {y0 + r * s + 1:g}h{s - 2}v{s - 2}h-{s - 2}z'
-                    for r in range(rows) if 0 <= k - r < cols)
-        cells.append(f'<path class="c" style="--o:{level:.2f};animation-delay:{k * 0.11 - 6:.2f}s" d="{d}"/>')
+    hiss = ''.join('<path class="thin" d="' + polyline([(x, y + rng.uniform(-7, 7) * min(1, (108 - x) / 40 + 0.2)) for x in range(14, end, 3)]) + '"/>'
+                   for y, end in ((148, 86), (163, 80), (178, 76)))
+    waves = ''.join(f'<path class="g wave" style="animation-delay:{i * 0.45:.2f}s" d="M{x1:.1f} {y1:.1f}A{r} {r} 0 0 1 {x2:.1f} {y2:.1f}"/>'
+                    for i, r in enumerate((62, 76, 90, 104))
+                    for (x1, y1), (x2, y2) in [[(122 + r * math.cos(k), 178 + r * math.sin(k)) for k in (-0.42, 0.62)]])
+    # one side of the body, seen from its own axis: upper bout, waist, lower bout
+    half = 'M0 -58C20 -60 31 -48 29 -33C28 -23 18 -21 18 -8C18 5 36 6 37 28C38 50 22 62 0 62Z'
+    strings = ''.join(f'<path d="M{t:g} -112L{b:g} 36"/>' for t, b in ((-2.4, -5.4), (-0.8, -1.8), (0.8, 1.8), (2.4, 5.4)))
+    pegs = 'M-13 -124H-4M-13 -116H-4M4 -128H13M4 -120H13'
     body = f'''
-<path class="thin" d="{noisy}"/>
-{"".join(cells)}
-<path class="g" d="{left}"/><path class="g" d="{right}" opacity=".6"/>'''
+<g clip-path="url(#niche)">
+  <circle class="sun" cx="142" cy="160" r="76"/>
+  <path class="beam" d="M16 262L96 262L252 74V38Z"/>
+  {hiss}{waves}
+</g>
+<g transform="translate(121 178) rotate(24) scale(.97)">
+  <path class="solid" transform="translate(-2.5 -5) scale(-1 1)" d="{half}"/>
+  <path class="plate" transform="translate(2.5 5)" d="{half}"/>
+  <path class="hatch" d="M8 -44H27M8 -38H30M8 -32H31M8 -26H28M8 50H34M8 56H29M8 44H37"/>
+  <path class="solid" d="M-4 -112H4L7.5 4H-7.5Z"/>
+  <path class="gilt" d="M-7 33H7L3.5 60H-3.5Z"/>
+  <path class="solid" d="M-4 -110V-128A8 8 0 1 1 8 -128H4V-110Z"/><circle class="gilt" cx="0.5" cy="-129" r="2.6"/>
+  <path class="peg" d="{pegs}"/>
+  <path class="light" d="M-17 2C-23 6 -13 18 -19 23"/><path d="M20 10C26 14 16 26 22 31"/>
+  <circle class="lit" cx="-15.5" cy="2.5" r="1.9"/><circle class="lit" cx="-20.5" cy="22.5" r="1.9"/><circle class="dot" cx="18.5" cy="10.5" r="1.9"/><circle class="dot" cx="23.5" cy="30.5" r="1.9"/>
+  <path class="bridge" d="M-11 17H11"/>
+  <g class="strings">{strings}</g>
+</g>
+<g transform="translate(121 178) rotate(-31)"><g class="bow">
+  <path class="stick" d="M-88 -5C-40 -1 40 -1 92 -6"/><path class="g" d="M-86 1H88"/><path class="solid" d="M74 -5H88V2H74ZM-90 -7L-84 -5V2H-88Z"/>
+</g></g>'''
     css = '''
-.thin{stroke-width:.8;opacity:.75}
-.c{stroke:none;fill:var(--line);opacity:var(--o)}
-@media (prefers-reduced-motion:no-preference){.c{animation:sweep 6s linear infinite}}
-@keyframes sweep{0%,14%,100%{fill:var(--line);opacity:var(--o)}5%,8%{fill:var(--gold);opacity:.95}}'''
+.thin{stroke-width:.8;opacity:.7}
+.sun{fill:var(--gold);stroke:none;opacity:.2}
+.beam{fill:var(--line);stroke:none;opacity:.09}
+.solid{fill:var(--line)}
+.plate{fill:var(--paper)}
+.gilt{fill:var(--gold);stroke:none}
+.hatch{stroke-width:.8;opacity:.6}
+.peg{stroke-width:2.4}
+.light{stroke:var(--paper)}
+.lit{fill:var(--paper);stroke:none}
+.dot{fill:var(--line);stroke:none}
+.bridge{stroke:var(--gold);stroke-width:2.6}
+.strings{stroke:var(--gold);stroke-width:.7}
+.stick{stroke-width:2.4}
+@media (prefers-reduced-motion:no-preference){.bow{animation:bow 7s ease-in-out infinite}.wave{animation:ring 3.5s ease-in-out infinite}}
+@keyframes bow{0%,100%{transform:translateX(-15px)}50%{transform:translateX(15px)}}
+@keyframes ring{0%,100%{opacity:.35}40%{opacity:1}}'''
     return body, css
 
 
@@ -137,7 +163,7 @@ def gate():
 
 LABELS = {
     'research-loop': (research_loop, 'research-loop', ('一个问题，怎样问', '才能判断对错')),
-    'hankel': (hankel, 'Hankel-Stereo-Purify', ('一个人的感受', '怎样抵达另一个人')),
+    'hankel': (violin, 'Hankel-Stereo-Purify', ('一个人的感受', '怎样抵达另一个人')),
     'ai4s-gate': (gate, 'ai4s-gate', ('一个结论，靠哪个', '没写出来的假设支撑')),
 }
 
@@ -156,7 +182,7 @@ def main():
         for theme, c in THEMES.items():
             svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">
 <style>
-svg{{--line:{c['line']};--gold:{c['gold']}}}
+svg{{--line:{c['line']};--gold:{c['gold']};--paper:{c['niche']}}}
 .art{{fill:none;stroke:var(--line);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}}
 .g{{stroke:var(--gold)}}{css}
 </style>

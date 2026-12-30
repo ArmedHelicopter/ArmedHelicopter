@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 268 366" width="268" height="366">
 <style>
-svg{--line:#22385a;--gold:#a97f2c}
+svg{--line:#22385a;--gold:#a97f2c;--paper:#f6f0e3}
 .art{fill:none;stroke:var(--line);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
 .g{stroke:var(--gold)}
 .thread{stroke-dasharray:2 4}
